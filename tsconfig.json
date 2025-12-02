@@ -23,10 +23,13 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@/components/*": ["components/*"],
+      "@/components/*": ["components/*", "app/components/*"],
       "@/lib/*": ["lib/*"],
       "@/models/*": ["models/*"],
-      "@/app/*": ["app/*"]
+      "@/app/*": ["app/*"],
+      "@/messages/*": ["messages/*"],
+      "@/contexts/*": ["contexts/*"],
+      "@/hooks/*": ["hooks/*"]
     }
   },
   "include": [

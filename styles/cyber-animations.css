@@ -1,0 +1,158 @@
+/* Cyberpunk Animations */
+
+@keyframes cyberFloat {
+  0% { 
+    transform: translateY(0px) rotate(0deg); 
+    opacity: 0; 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  90% { 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translateY(-100vh) rotate(360deg); 
+    opacity: 0; 
+  }
+}
+
+@keyframes glitchText {
+  0%, 100% { 
+    text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; 
+  }
+  25% { 
+    text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; 
+  }
+  50% { 
+    text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; 
+  }
+  75% { 
+    text-shadow: -2px 0 #00ffff, 2px 0 #ff00ff; 
+  }
+}
+
+@keyframes cyberGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor); 
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px currentColor) drop-shadow(0 0 30px currentColor); 
+  }
+}
+
+@keyframes neonBorder {
+  0%, 100% { 
+    border-color: #00ffff; 
+    box-shadow: 0 0 10px #00ffff; 
+  }
+  25% { 
+    border-color: #ff00ff; 
+    box-shadow: 0 0 10px #ff00ff; 
+  }
+  50% { 
+    border-color: #ffff00; 
+    box-shadow: 0 0 10px #ffff00; 
+  }
+  75% { 
+    border-color: #00ff00; 
+    box-shadow: 0 0 10px #00ff00; 
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.5; 
+  }
+}
+
+@keyframes rotate {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+/* Utility Classes */
+.cyber-nav-item {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.cyber-nav-item:hover::before {
+  left: 100%;
+}
+
+.cyber-nav-item:hover {
+  transform: translateX(5px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+.cyber-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.cyber-button:hover::before {
+  left: 100%;
+}
+
+.cyber-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 0, 255, 0.5);
+}
+
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.cyber-sidebar {
+  background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(0,255,255,0.1) 50%, rgba(0,0,0,0.95) 100%);
+  backdrop-filter: blur(20px);
+}
+
+.cyber-header {
+  background: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(255,0,255,0.1) 50%, rgba(0,0,0,0.9) 100%);
+  backdrop-filter: blur(20px);
+}
+
+.cyber-footer {
+  background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,255,255,0.1) 50%, rgba(0,0,0,0.95) 100%);
+  backdrop-filter: blur(20px);
+}
+
+.hexagon {
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}

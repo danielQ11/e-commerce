@@ -19,18 +19,24 @@ export default function ImageUpload({ value, onChange, placeholder = "URL de la 
     // Debug: Verificar variables de entorno
     console.log('Cloudinary config:', {
       cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-      apiKey: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY
+      apiKey: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY,
+      uploadPreset: process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
     });
     
     try {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('upload_preset', 'e-commerce');
+      formData.append('upload_preset', process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || 'e-commerce_unsigned');
       formData.append('folder', 'products');
 
-      // Forzar directamente el valor de Root
+      // Usar variables de entorno dinámicamente
+      const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+      if (!cloudName) {
+        throw new Error('Cloudinary cloud name no configurado');
+      }
+
       const response = await fetch(
-        `https://api.cloudinary.com/v1_1/Root/image/upload`,
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
         {
           method: 'POST',
           body: formData,
@@ -41,12 +47,13 @@ export default function ImageUpload({ value, onChange, placeholder = "URL de la 
       
       if (data.secure_url) {
         onChange(data.secure_url);
+        console.log('Image uploaded successfully:', data.secure_url);
       } else {
         throw new Error('Error al subir la imagen: ' + JSON.stringify(data));
       }
     } catch (error) {
       console.error('Error uploading image:', error);
-      alert('Error al subir la imagen. Por favor intenta de nuevo.');
+      alert('Error al subir la imagen. Verifica la configuración de Cloudinary.');
     } finally {
       setIsUploading(false);
     }

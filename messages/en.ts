@@ -1,0 +1,82 @@
+export const en = {
+  navigation: {
+    home: "HOME",
+    products: "PRODUCTS", 
+    sales: "SALES",
+    analytics: "ANALYTICS",
+    customers: "CUSTOMERS",
+    settings: "SETTINGS",
+    database: "DATABASE",
+    monitor: "MONITOR",
+    server: "SERVER",
+    terminal: "TERMINAL"
+  },
+  dashboard: {
+    title: "CYBER NEXUS",
+    description: "PRODUCT CONTROL SYSTEM",
+    loading: "LOADING CYBER DATA...",
+    productDatabase: "PRODUCT DATABASE",
+    liveData: "LIVE DATA",
+    newProduct: "NEW PRODUCT",
+    manageProducts: "MANAGE PRODUCTS",
+    totalProducts: "Total Items",
+    totalStock: "Units Available",
+    totalValue: "Total Value",
+    lowStock: "Low Stock Items",
+    avgPrice: "Average Price",
+    inStock: "IN STOCK",
+    lowStockLabel: "LOW STOCK",
+    systemOnline: "[ONLINE]",
+    systemSecure: "[SECURE]",
+    systemOperational: "SYSTEM OPERATIONAL",
+    terminalReady: "Terminal Ready",
+    lastSync: "Last Sync",
+    copyright: " 2024 CYBER NEXUS",
+    totalUsers: "Total Users",
+    totalSales: "Total Sales",
+    totalOrders: "Total Orders",
+    recentActivity: "Recent Activity",
+    quickActions: "Quick Actions",
+    welcomeBack: "Welcome back",
+    systemTime: "SYSTEM TIME"
+  },
+  table: {
+    id: "ID",
+    name: "NAME",
+    category: "CATEGORY", 
+    price: "PRICE",
+    stock: "STOCK",
+    status: "STATUS"
+  },
+  settings: {
+    title: "SETTINGS",
+    language: "Language",
+    theme: "Theme",
+    notifications: "Notifications",
+    security: "Security",
+    system: "System",
+    selectLanguage: "Select Language",
+    english: "English",
+    spanish: "Español",
+    french: "Français",
+    german: "Deutsch",
+    japanese: "日本語",
+    chinese: "中文"
+  },
+  common: {
+    loading: "Loading...",
+    error: "Error",
+    success: "Success",
+    save: "Save",
+    cancel: "Cancel",
+    delete: "Delete",
+    edit: "Edit",
+    create: "Create",
+    update: "Update",
+    confirm: "Confirm",
+    yes: "Yes",
+    no: "No"
+  }
+} as const;
+
+export type Translations = typeof en;
